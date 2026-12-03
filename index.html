@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVE RIGHT · 유소년 축구팀 피지컬 트레이닝</title>
+<meta name="description" content="팀 훈련은 그대로, 몸의 기초는 저희가. 집에서 줌으로 하는 유소년 축구팀 피지컬 트레이닝.">
+<style>
+@font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url("assets/fonts/Pretendard-Regular.ttf") format("truetype")}
+@font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url("assets/fonts/Pretendard-SemiBold.ttf") format("truetype")}
+@font-face{font-family:"Pretendard";font-weight:800;font-display:swap;src:url("assets/fonts/Pretendard-ExtraBold.ttf") format("truetype")}
+
+:root{
+  --ink:#05080F; --navy:#0A1120; --navy2:#101A2F; --navy3:#18243D; --navy4:#22304F;
+  --white:#fff; --g50:#F5F7FA; --g200:#DCE1E9; --g400:#97A1B2; --g500:#6A7486; --text:#111827;
+  --blue:#1E5BFF; --blue-l:#E8EFFF; --cy:#5FB4FF;
+  --kakao:#FEE500; --kakao-ink:#191600;
+  --gut:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard",system-ui,"Malgun Gothic",sans-serif;color:var(--text);background:var(--ink);
+  line-height:1.6;word-break:keep-all;overflow-wrap:break-word;font-feature-settings:"tnum" 1;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 var(--gut)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--blue)}
+.dark .eyebrow{color:var(--cy)}
+h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:10px 0 10px;text-wrap:balance}
+.lead{font-size:15.5px;color:var(--g500)}
+.dark .lead{color:var(--g400)}
+section{padding:56px 0}
+.dark{background:var(--navy);color:var(--white)}
+.light{background:var(--white)}
+.soft{background:var(--g50)}
+
+/* ---------- 첫 화면 ---------- */
+.hero{background:radial-gradient(120% 70% at 85% 0%,#17306e 0%,rgba(23,48,110,0) 60%),var(--ink);color:var(--white);padding:22px 0 44px}
+.logo{width:150px;display:block}
+.hero h1{font-size:34px;line-height:1.22;font-weight:800;letter-spacing:-.03em;margin:30px 0 12px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--cy)}
+.hero p{font-size:16px;color:#C2C9D5}
+
+.player{position:relative;margin-top:26px;border-radius:18px;overflow:hidden;background:var(--navy2);
+  aspect-ratio:16/10;border:1px solid var(--navy4)}
+.player video{width:100%;height:100%;object-fit:cover;display:block}
+.slot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  text-align:center;padding:16px;color:var(--g400);font-size:13.5px;
+  background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.025) 14px 28px)}
+.slot b{color:var(--white);font-size:15.5px;font-weight:600}
+.play{width:58px;height:58px;border-radius:50%;background:var(--blue);display:grid;place-items:center;
+  box-shadow:0 0 0 10px rgba(30,91,255,.18)}
+.play::after{content:"";border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.has-video .slot{display:none}
+/* 영상 파일이 없으면 그 칸(과 영상이 하나도 없는 구역)은 숨깁니다. 파일을 넣으면 자동으로 나옵니다 */
+[data-video]:not(.has-video){display:none}
+.videos:not(:has(.has-video)){display:none}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--navy4);border-radius:14px;padding:14px 10px;text-align:center}
+.stat strong{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--white);line-height:1.15}
+.stat span{display:block;font-size:12px;color:var(--g400);margin-top:4px;line-height:1.35}
+
+/* ---------- 카톡 버튼 ---------- */
+.kakao{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;border-radius:14px;
+  background:var(--kakao);color:var(--kakao-ink);font-size:17px;font-weight:800;letter-spacing:-.01em}
+.kakao svg{width:22px;height:22px;flex:none}
+.kakao:active{transform:translateY(1px)}
+.kakao:focus-visible,.chip:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.hero .kakao{margin-top:22px}
+.note{font-size:12.5px;color:var(--g400);text-align:center;margin-top:10px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(5,8,15,.92);backdrop-filter:blur(10px);
+  border-top:1px solid var(--navy4);padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom))}
+.dock .kakao{max-width:520px;margin:0 auto}
+
+/* ---------- 영상으로 보는 운동 ---------- */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px var(--gut) 6px;margin:0 calc(var(--gut) * -1);
+  scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.clip{flex:0 0 62%;max-width:250px;scroll-snap-align:center}
+.clip .frame{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--navy2);border:1px solid var(--navy4)}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.clip .slot{font-size:12.5px}
+.clip .play{width:46px;height:46px;box-shadow:none}
+.clip .play::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
+.clip h3{font-size:16px;font-weight:800;margin-top:12px;color:var(--white)}
+.clip p{font-size:13px;color:var(--g400);line-height:1.45}
+.lv{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--cy);margin-top:12px}
+.clip .lv + h3{margin-top:2px}
+.hint{font-size:12.5px;color:var(--g500);margin-top:8px}
+
+/* ---------- 3개월 변화 ---------- */
+.card{background:var(--white);border:1px solid var(--g200);border-radius:18px;padding:18px 16px 8px;margin-top:22px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.card-head b{font-size:15px}
+.card-head small{display:block;font-size:12.5px;color:var(--g500);font-weight:400}
+.tag{flex:none;font-size:11px;font-weight:800;color:#8A5A00;background:#FFF3D1;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.row{padding:13px 0;border-top:1px solid #ECEFF4}
+.row-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.row-top b{font-size:15px}
+.row-top .gain{font-size:15px;font-weight:800;color:var(--blue);white-space:nowrap}
+.row small{display:block;font-size:12.5px;color:var(--g500);margin-top:1px}
+.bars{display:grid;gap:5px;margin-top:9px}
+.bar{display:grid;grid-template-columns:54px 1fr 58px;align-items:center;gap:8px;font-size:12px;color:var(--g500)}
+.bar i{display:block;height:8px;border-radius:99px;background:#ECEFF4;overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);border-radius:99px;background:var(--g400);
+  transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.bar.now i::after{background:var(--blue)}
+.bar.now{color:var(--text);font-weight:600}
+.bar span:last-child{text-align:right}
+.in .bar i::after{transform:scaleX(1)}
+.fine{font-size:12px;color:var(--g500);margin-top:14px;line-height:1.55}
+
+/* ---------- 후기 ---------- */
+.reviews{display:grid;gap:12px;margin-top:22px}
+.review{border:1.5px dashed #C2C9D5;border-radius:16px;padding:18px 16px;background:var(--white)}
+.review .who{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--blue)}
+.review p{font-size:14.5px;color:var(--g500);margin-top:6px}
+
+/* ---------- 마지막 ---------- */
+.steps{display:grid;gap:10px;margin:22px 0 24px;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;
+  background:rgba(255,255,255,.05);border:1px solid var(--navy4);border-radius:14px;padding:14px}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:800}
+.steps b{display:block;font-size:15.5px}
+.steps span{font-size:13.5px;color:var(--g400)}
+footer{background:var(--ink);color:var(--g500);font-size:12.5px;padding:28px 0 34px;line-height:1.7}
+footer b{color:var(--g400);font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:20;
+  background:#fff;color:var(--text);font-size:13.5px;font-weight:600;border-radius:12px;padding:12px 16px;width:max-content;max-width:calc(100% - 40px);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:720px){
+  .hero h1{font-size:42px}
+  h2{font-size:30px}
+  .clip{flex-basis:230px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bar i::after{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. 첫 화면 : 30초 영상 + 상담 버튼 ============ -->
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/logo.png" alt="MOVE RIGHT">
+    <h1>팀 훈련은 그대로,<br><em>몸의 기초</em>는 저희가.</h1>
+    <p>유소년 축구팀을 위한 피지컬 트레이닝. 집에서 줌으로, 코치가 한 명씩 이름을 불러 자세를 잡아 드립니다.</p>
+
+    <div class="player" data-video>
+      <video src="video/intro.mp4" controls playsinline preload="metadata"></video>
+      <div class="slot"><span class="play" aria-hidden="true"></span><b>30초 수업 영상 자리</b>video 폴더에 intro.mp4 를 넣으면 여기에 나와요</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>주 3회</strong><span>라이브 강의<br>요일은 팀과 협의</span></div>
+      <div class="stat"><strong>12종</strong><span>피지컬 측정<br>3개월마다 리포트</span></div>
+      <div class="stat"><strong>0분</strong><span>팀 훈련<br>시간 부담</span></div>
+    </div>
+
+    <a class="kakao" data-kakao href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.5 2 10.9c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.5 10-7.9C22 6.5 17.5 3 12 3z"/></svg>
+      카톡으로 상담하기
+    </a>
+    <p class="note">궁금한 것만 편하게 물어보셔도 됩니다</p>
+  </div>
+</header>
+
+<!-- ============ 2. 책자에 없는 것 : 움직이는 운동 영상 ============ -->
+<section class="dark videos">
+  <div class="wrap">
+    <div class="eyebrow">EXERCISES</div>
+    <h2>책자에서 글로 본 운동,<br>영상으로 확인하세요.</h2>
+    <p class="lead">모든 선수가 BASIC부터 시작해 한 단계씩 올라갑니다.</p>
+
+    <div class="rail">
+      <article class="clip" data-video>
+        <div class="frame"><video src="video/01.mp4" controls playsinline preload="metadata"></video>
+          <div class="slot"><span class="play" aria-hidden="true"></span>video/01.mp4</div></div>
+        <span class="lv">LEVEL 1 · BASIC</span>
+        <h3>발가락 운동</h3><p>착지 때 발이 땅을 넓게 받칩니다</p>
+      </article>
+      <article class="clip" data-video>
+        <div class="frame"><video src="video/02.mp4" controls playsinline preload="metadata"></video>
+          <div class="slot"><span class="play" aria-hidden="true"></span>video/02.mp4</div></div>
+        <span class="lv">LEVEL 1 · BASIC</span>
+        <h3>한 발 서기</h3><p>슈팅·패스 때 디딤발 균형</p>
+      </article>
+      <article class="clip" data-video>
+        <div class="frame"><video src="video/03.mp4" controls playsinline preload="metadata"></video>
+          <div class="slot"><span class="play" aria-hidden="true"></span>video/03.mp4</div></div>
+        <span class="lv">LEVEL 3 · FULL BODY</span>
+        <h3>플랭크</h3><p>몸싸움에서 버티는 코어</p>
+      </article>
+      <article class="clip" data-video>
+        <div class="frame"><video src="video/04.mp4" controls playsinline preload="metadata"></video>
+          <div class="slot"><span class="play" aria-hidden="true"></span>video/04.mp4</div></div>
+        <span class="lv">LEVEL 3 · FULL BODY</span>
+        <h3>스텝박스 스텝업</h3><p>한 발 근력과 감속 조절</p>
+      </article>
+    </div>
+    <p class="hint">← 옆으로 밀어서 더 보기</p>
+  </div>
+</section>
+
+<!-- ============ 3. 3개월 변화 : 숫자로 ============ -->
+<section class="soft" id="report">
+  <div class="wrap">
+    <div class="eyebrow">PLAYER DATA</div>
+    <h2>감으로 보던 선수의 몸을,<br>숫자로 보여 드립니다.</h2>
+    <p class="lead">3개월마다 측정해서 선수별 변화와 좌우 차이를 정리해 감독님께 전달합니다.</p>
+
+    <div class="card" data-reveal>
+      <div class="card-head">
+        <div><b>선수 A · U11 · 미드필더</b><small>시작 전 → 3개월 후</small></div>
+        <span class="tag">가상 예시</span>
+      </div>
+
+      <div class="row">
+        <div class="row-top"><b>플랭크</b><span class="gain">+25초</span></div>
+        <small>몸싸움에서 버티는 코어</small>
+        <div class="bars">
+          <div class="bar"><span>시작 전</span><i style="--w:69%"></i><span>55초</span></div>
+          <div class="bar now"><span>3개월 후</span><i style="--w:100%"></i><span>80초</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-top"><b>눈 감고 한 발 서기 (왼발)</b><span class="gain">+6초</span></div>
+        <small>디딤발 안정</small>
+        <div class="bars">
+          <div class="bar"><span>시작 전</span><i style="--w:67%"></i><span>12초</span></div>
+          <div class="bar now"><span>3개월 후</span><i style="--w:100%"></i><span>18초</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-top"><b>셔틀런</b><span class="gain">+6회</span></div>
+        <small>후반까지 뛰는 체력</small>
+        <div class="bars">
+          <div class="bar"><span>시작 전</span><i style="--w:82%"></i><span>28회</span></div>
+          <div class="bar now"><span>3개월 후</span><i style="--w:100%"></i><span>34회</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-top"><b>제자리멀리뛰기</b><span class="gain">+8cm</span></div>
+        <small>첫 발 가속 · 볼 경합</small>
+        <div class="bars">
+          <div class="bar"><span>시작 전</span><i style="--w:95%"></i><span>152cm</span></div>
+          <div class="bar now"><span>3개월 후</span><i style="--w:100%"></i><span>160cm</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine">리포트가 어떻게 보이는지 알려 드리기 위한 가상 예시이며 실제 선수 데이터가 아닙니다. 성장기 선수의 기록은 성장 자체로도 달라지므로, 측정은 효과 증명보다 상태 파악과 보완점 발견에 씁니다.</p>
+  </div>
+</section>
+
+<!-- ============ 4. 후기 (받으면 채우는 자리) ============ -->
+<!-- 실제 후기를 받으면 아래 hidden 을 지우고 내용을 채웁니다 -->
+<section class="light" hidden>
+  <div class="wrap">
+    <div class="eyebrow">REVIEWS</div>
+    <h2>함께한 팀의 이야기</h2>
+    <p class="lead">실제 후기를 받는 대로 이 자리에 올립니다.</p>
+    <div class="reviews">
+      <div class="review"><div class="who">감독님 후기 자리</div><p>예) 팀 이름 · 감독님 한마디 · 수업 장면 사진 또는 15초 영상</p></div>
+      <div class="review"><div class="who">학부모님 후기 자리</div><p>예) 학년 · 포지션 · 아이가 달라진 점 한두 줄</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 상담 안내 ============ -->
+<section class="dark" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">CONTACT</div>
+    <h2>감독님은 시간을<br>내지 않으셔도 됩니다.</h2>
+    <p class="lead">팀 훈련 시간과 장소는 그대로입니다. 요일은 팀 일정에 저희가 맞춥니다.</p>
+    <ol class="steps">
+      <li><div><b>카톡으로 문의</b><span>팀 인원과 훈련 요일만 알려 주세요</span></div></li>
+      <li><div><b>일정 협의</b><span>팀 훈련·경기와 겹치지 않는 요일로 함께 정합니다</span></div></li>
+      <li><div><b>측정 후 수업 시작</b><span>원하시면 주말에 체육관으로 찾아가 코칭합니다 (회비에 포함)</span></div></li>
+    </ol>
+    <a class="kakao" data-kakao href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.5 2 10.9c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.5 10-7.9C22 6.5 17.5 3 12 3z"/></svg>
+      카톡으로 상담하기
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>MOVE RIGHT PHYSICAL TRAINING</b><br>
+    대표 염정희 · 제휴·상담 문의는 카카오톡으로 받습니다
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="kakao" data-kakao href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.5 2 10.9c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.5 10-7.9C22 6.5 17.5 3 12 3z"/></svg>
+    카톡으로 상담하기
+  </a>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ▼ 카카오톡 채널(또는 오픈채팅) 주소를 따옴표 안에 넣으면 모든 버튼이 연결됩니다.
+     예) "https://pf.kakao.com/_xxxxxx/chat" */
+const KAKAO_URL = "https://open.kakao.com/o/swcOKNZi";
+
+const toast = document.querySelector(".toast");
+let toastTimer;
+document.querySelectorAll("[data-kakao]").forEach(a => {
+  if (KAKAO_URL) { a.href = KAKAO_URL; a.target = "_blank"; a.rel = "noopener"; return; }
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    toast.textContent = "시안입니다 · 카톡 채널 주소를 넣으면 바로 연결돼요";
+    toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("on"), 2600);
+  });
+});
+
+/* 영상 파일이 있으면 영상을, 없으면 자리 표시를 보여 줍니다 */
+document.querySelectorAll("[data-video]").forEach(box => {
+  const v = box.querySelector("video");
+  const ok = () => box.classList.add("has-video");
+  if (v.readyState >= 1) ok(); else v.addEventListener("loadedmetadata", ok, { once: true });});
+
+/* 화면에 들어오면 막대가 채워집니다 */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .25 });
+document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
